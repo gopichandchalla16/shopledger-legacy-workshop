@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1570" viewBox="0 0 1900 1570" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture and order flow</title>
+  <desc id="desc">Project modules with requires relationships listed in each module and a separate numbered order placement flow.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#c65b20"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#20364d}.title{font-size:32px;font-weight:700}.subtitle{font-size:15px;fill:#5e7389}.column{fill:#f6f9fc;stroke:#ccd8e4;stroke-width:1.5}.head{fill:#e7eff7}.headText{font-size:20px;font-weight:700;fill:#284765}.box{fill:#fff;stroke:#9fb3c7;stroke-width:1.3;rx:9}.server{fill:#edf4ff;stroke:#6b91c0}.data{fill:#e9f6f2;stroke:#6ca99d}.browser{fill:#f0efff;stroke:#918fc4}.name{font-size:14px;font-weight:700}.requires{font-size:10.5px;fill:#526b82}.section{font-size:22px;font-weight:700}.step{fill:#fffaf5;stroke:#d78b60;stroke-width:1.4;rx:10}.stepNum{font-size:12px;font-weight:700;fill:#a74713}.stepText{font-size:13px;font-weight:650}.flow{fill:none;stroke:#c65b20;stroke-width:2.6;marker-end:url(#arrow)}.muted{font-size:12px;fill:#6d7f91}
+    </style>
+  </defs>
+  <rect width="1900" height="1570" fill="#fff"/>
+  <text x="38" y="48" class="title">ShopLedger architecture</text>
+  <text x="38" y="76" class="subtitle">Module dependencies are listed as actual require() calls. Arrows below show only the order flow.</text>
+
+  <!-- Architecture columns -->
+  <g>
+    <rect x="30" y="105" width="205" height="950" rx="14" class="column"/><rect x="30" y="105" width="205" height="48" rx="14" class="head"/><text x="132" y="137" text-anchor="middle" class="headText">Browser UI</text>
+    <rect x="250" y="105" width="220" height="950" rx="14" class="column"/><rect x="250" y="105" width="220" height="48" rx="14" class="head"/><text x="360" y="137" text-anchor="middle" class="headText">server.js</text>
+    <rect x="485" y="105" width="300" height="950" rx="14" class="column"/><rect x="485" y="105" width="300" height="48" rx="14" class="head"/><text x="635" y="137" text-anchor="middle" class="headText">4 routers</text>
+    <rect x="800" y="105" width="750" height="950" rx="14" class="column"/><rect x="800" y="105" width="750" height="48" rx="14" class="head"/><text x="1175" y="137" text-anchor="middle" class="headText">10 lib modules</text>
+    <rect x="1565" y="105" width="305" height="950" rx="14" class="column"/><rect x="1565" y="105" width="305" height="48" rx="14" class="head"/><text x="1717" y="137" text-anchor="middle" class="headText">config.js + data/db.json</text>
+  </g>
+
+  <!-- Browser UI -->
+  <rect x="48" y="185" width="169" height="82" class="box browser"/><text x="64" y="211" class="name">public/index.html</text><text x="64" y="238" class="requires">requires: none</text>
+  <rect x="48" y="287" width="169" height="94" class="box browser"/><text x="64" y="313" class="name">public/js/app.js</text><text x="64" y="340" class="requires">requires: none</text><text x="64" y="360" class="requires">HTTP: POST /api/orders</text>
+  <rect x="48" y="401" width="169" height="82" class="box browser"/><text x="64" y="427" class="name">public/css/style.css</text><text x="64" y="454" class="requires">requires: none</text>
+
+  <!-- Server -->
+  <rect x="269" y="185" width="182" height="320" class="box server"/><text x="285" y="212" class="name">server.js</text>
+  <text x="285" y="244" class="requires">requires: express, body-parser, path</text>
+  <text x="285" y="265" class="requires">./config, ./lib/store</text>
+  <text x="285" y="286" class="requires">./lib/orders, ./lib/invoice</text>
+  <text x="285" y="307" class="requires">./routes/products</text>
+  <text x="285" y="328" class="requires">./routes/orders</text>
+  <text x="285" y="349" class="requires">./routes/customers</text>
+  <text x="285" y="370" class="requires">./routes/reports</text>
+
+  <!-- Routes -->
+  <rect x="504" y="185" width="262" height="158" class="box"/><text x="520" y="211" class="name">routes/products.js</text><text x="520" y="240" class="requires">requires: express, ../lib/store</text><text x="520" y="260" class="requires">../lib/inventory, ../lib/tax</text><text x="520" y="280" class="requires">../lib/coupons</text>
+  <rect x="504" y="365" width="262" height="178" class="box"/><text x="520" y="391" class="name">routes/orders.js</text><text x="520" y="420" class="requires">requires: express, ../lib/store</text><text x="520" y="440" class="requires">../lib/inventory, ../lib/pricing</text><text x="520" y="460" class="requires">../lib/coupons, ../lib/orders</text><text x="520" y="480" class="requires">../lib/ledger</text>
+  <rect x="504" y="565" width="262" height="138" class="box"/><text x="520" y="591" class="name">routes/customers.js</text><text x="520" y="620" class="requires">requires: express, ../lib/store</text><text x="520" y="640" class="requires">../lib/ledger</text>
+  <rect x="504" y="725" width="262" height="178" class="box"/><text x="520" y="751" class="name">routes/reports.js</text><text x="520" y="780" class="requires">requires: express, ../config</text><text x="520" y="800" class="requires">../lib/store, ../lib/reports</text><text x="520" y="820" class="requires">../lib/pricing, ../lib/coupons</text>
+
+  <!-- lib modules: exactly 10 -->
+  <rect x="820" y="175" width="350" height="145" class="box"/><text x="836" y="201" class="name">lib/store.js</text><text x="836" y="230" class="requires">requires: fs, path</text>
+  <rect x="1180" y="175" width="350" height="145" class="box"/><text x="1196" y="201" class="name">lib/inventory.js</text><text x="1196" y="230" class="requires">requires: ../config</text>
+  <rect x="820" y="335" width="350" height="145" class="box"/><text x="836" y="361" class="name">lib/pricing.js</text><text x="836" y="390" class="requires">requires: ./tax, ./coupons</text>
+  <rect x="1180" y="335" width="350" height="145" class="box"/><text x="1196" y="361" class="name">lib/tax.js</text><text x="1196" y="390" class="requires">requires: ../config</text>
+  <rect x="820" y="495" width="350" height="145" class="box"/><text x="836" y="521" class="name">lib/coupons.js</text><text x="836" y="550" class="requires">requires: ../config</text>
+  <rect x="1180" y="495" width="350" height="145" class="box"/><text x="1196" y="521" class="name">lib/orders.js</text><text x="1196" y="550" class="requires">requires: ./dates, ./inventory, ./ledger</text>
+  <rect x="820" y="655" width="350" height="145" class="box"/><text x="836" y="681" class="name">lib/ledger.js</text><text x="836" y="710" class="requires">requires: ./dates</text>
+  <rect x="1180" y="655" width="350" height="145" class="box"/><text x="1196" y="681" class="name">lib/reports.js</text><text x="1196" y="710" class="requires">requires: ./inventory, ./ledger, ./invoice</text>
+  <rect x="820" y="815" width="350" height="145" class="box"/><text x="836" y="841" class="name">lib/invoice.js</text><text x="836" y="870" class="requires">requires: ../config, ./pricing, ./tax</text>
+  <rect x="1180" y="815" width="350" height="145" class="box"/><text x="1196" y="841" class="name">lib/dates.js</text><text x="1196" y="870" class="requires">requires: none</text>
+
+  <!-- Config and data -->
+  <rect x="1590" y="225" width="255" height="120" class="box data"/><text x="1608" y="253" class="name">config.js</text><text x="1608" y="281" class="requires">requires: none</text>
+  <rect x="1590" y="410" width="255" height="120" class="box data"/><text x="1608" y="438" class="name">data/db.json</text><text x="1608" y="466" class="requires">read/write through lib/store.js</text>
+
+  <!-- Separate sequential order flow; arrows are exclusively flow arrows. -->
+  <text x="38" y="1110" class="section">Order placement flow</text>
+  <text x="38" y="1135" class="muted">Follow the numbered steps; the lower row runs from right to left to keep every connector clear.</text>
+  <g>
+    <rect x="35" y="1170" width="285" height="74" class="step"/><text x="52" y="1195" class="stepNum">1</text><text x="77" y="1195" class="stepText">app.js POST /api/orders</text><text x="77" y="1218" class="muted">→ routes/orders.js</text>
+    <rect x="345" y="1170" width="285" height="74" class="step"/><text x="362" y="1195" class="stepNum">2</text><text x="387" y="1195" class="stepText">store.read</text><text x="387" y="1218" class="muted">load current data</text>
+    <rect x="655" y="1170" width="285" height="74" class="step"/><text x="672" y="1195" class="stepNum">3</text><text x="697" y="1195" class="stepText">inventory.check</text><text x="697" y="1218" class="muted">validate available stock</text>
+    <rect x="965" y="1170" width="285" height="74" class="step"/><text x="982" y="1195" class="stepNum">4</text><text x="1007" y="1195" class="stepText">coupons.validate</text><text x="1007" y="1218" class="muted">check coupon when supplied</text>
+    <rect x="1275" y="1170" width="285" height="74" class="step"/><text x="1292" y="1195" class="stepNum">5</text><text x="1317" y="1195" class="stepText">pricing.computeTotals</text><text x="1317" y="1218" class="muted">calculate billed amounts</text>
+    <rect x="1585" y="1170" width="285" height="74" class="step"/><text x="1602" y="1195" class="stepNum">6</text><text x="1627" y="1195" class="stepText">ledger.chargeOrderToKhata</text><text x="1627" y="1218" class="muted">Khata only</text>
+    <path d="M320 1207 H339" class="flow"/><path d="M630 1207 H649" class="flow"/><path d="M940 1207 H959" class="flow"/><path d="M1250 1207 H1269" class="flow"/><path d="M1560 1207 H1579" class="flow"/>
+
+    <rect x="1585" y="1300" width="285" height="74" class="step"/><text x="1602" y="1325" class="stepNum">7</text><text x="1627" y="1325" class="stepText">inventory.reserve</text><text x="1627" y="1348" class="muted">deduct stock</text>
+    <rect x="1275" y="1300" width="285" height="74" class="step"/><text x="1292" y="1325" class="stepNum">8</text><text x="1317" y="1325" class="stepText">orders.add</text><text x="1317" y="1348" class="muted">create order record</text>
+    <rect x="965" y="1300" width="285" height="74" class="step"/><text x="982" y="1325" class="stepNum">9</text><text x="1007" y="1325" class="stepText">store.appendAudit</text><text x="1007" y="1348" class="muted">record order event</text>
+    <rect x="655" y="1300" width="285" height="74" class="step"/><text x="672" y="1325" class="stepNum">10</text><text x="704" y="1325" class="stepText">store.write</text><text x="704" y="1348" class="muted">→ data/db.json</text>
+    <rect x="345" y="1300" width="285" height="74" class="step"/><text x="362" y="1325" class="stepNum">11</text><text x="394" y="1325" class="stepText">response to browser</text><text x="394" y="1348" class="muted">created order</text>
+    <path d="M1727 1244 V1282" class="flow"/><path d="M1585 1337 H1566" class="flow"/><path d="M1275 1337 H1256" class="flow"/><path d="M965 1337 H946" class="flow"/><path d="M655 1337 H636" class="flow"/>
+  </g>
+</svg>
