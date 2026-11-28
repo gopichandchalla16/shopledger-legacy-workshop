@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture and order placement</title>
+  <desc id="desc">Repository modules and their require or HTTP relationships, including the order placement flow.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#56718f"/></marker>
+    <marker id="flowArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#e87925"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172b43}.title{font-size:29px;font-weight:700}.subtitle{font-size:14px;fill:#61748a}.zone{fill:#f6f9fc;stroke:#cbd7e4;stroke-width:1.5}.zoneTitle{font-size:18px;font-weight:700;fill:#284660}.node{fill:white;stroke:#7c9ab8;stroke-width:1.5;rx:9}.core{fill:#e9f2fb;stroke:#4f83b2}.data{fill:#e5f6f2;stroke:#318a7e}.ui{fill:#eef0ff;stroke:#797bc1}.nodeText{font-size:14px;font-weight:600}.small{font-size:12px;fill:#536a80}.edge{fill:none;stroke:#7188a1;stroke-width:1.6;opacity:.72;marker-end:url(#arrow)}.http{fill:none;stroke:#526dc2;stroke-width:2.2;marker-end:url(#arrow)}.flow{fill:none;stroke:#e87925;stroke-width:4;marker-end:url(#flowArrow)}.flowBox{fill:#fff7ed;stroke:#e87925;stroke-width:1.3;rx:8}.flowText{font-size:13px;font-weight:700;fill:#a7470b}
+    </style>
+  </defs>
+  <rect width="1600" height="1100" fill="#fff"/>
+  <text x="40" y="48" class="title">ShopLedger architecture</text>
+  <text x="40" y="74" class="subtitle">Arrows show source require() relationships or browser HTTP calls; orange marks order placement.</text>
+
+  <!-- Module zones -->
+  <rect x="30" y="105" width="250" height="620" class="zone" rx="14"/><text x="50" y="137" class="zoneTitle">Browser UI</text>
+  <rect x="300" y="105" width="220" height="620" class="zone" rx="14"/><text x="320" y="137" class="zoneTitle">Express app</text>
+  <rect x="540" y="105" width="330" height="620" class="zone" rx="14"/><text x="560" y="137" class="zoneTitle">routes/</text>
+  <rect x="890" y="105" width="400" height="620" class="zone" rx="14"/><text x="910" y="137" class="zoneTitle">lib/</text>
+  <rect x="1310" y="105" width="260" height="620" class="zone" rx="14"/><text x="1330" y="137" class="zoneTitle">Configuration &amp; data</text>
+
+  <rect x="55" y="190" width="200" height="55" class="node ui"/><text x="155" y="223" text-anchor="middle" class="nodeText">public/index.html</text>
+  <rect x="55" y="270" width="200" height="55" class="node ui"/><text x="155" y="303" text-anchor="middle" class="nodeText">public/js/app.js</text>
+  <rect x="55" y="350" width="200" height="55" class="node ui"/><text x="155" y="383" text-anchor="middle" class="nodeText">public/css/style.css</text>
+  <rect x="335" y="190" width="150" height="62" class="node core"/><text x="410" y="216" text-anchor="middle" class="nodeText">server.js</text><text x="410" y="236" text-anchor="middle" class="small">Express</text>
+  <rect x="575" y="190" width="250" height="55" class="node"/><text x="700" y="223" text-anchor="middle" class="nodeText">routes/products.js</text>
+  <rect x="575" y="280" width="250" height="55" class="node"/><text x="700" y="313" text-anchor="middle" class="nodeText">routes/orders.js</text>
+  <rect x="575" y="370" width="250" height="55" class="node"/><text x="700" y="403" text-anchor="middle" class="nodeText">routes/customers.js</text>
+  <rect x="575" y="460" width="250" height="55" class="node"/><text x="700" y="493" text-anchor="middle" class="nodeText">routes/reports.js</text>
+
+  <rect x="920" y="175" width="155" height="48" class="node core"/><text x="997" y="205" text-anchor="middle" class="nodeText">lib/store.js</text>
+  <rect x="1100" y="175" width="155" height="48" class="node"/><text x="1177" y="205" text-anchor="middle" class="nodeText">lib/inventory.js</text>
+  <rect x="920" y="250" width="155" height="48" class="node"/><text x="997" y="280" text-anchor="middle" class="nodeText">lib/pricing.js</text>
+  <rect x="1100" y="250" width="155" height="48" class="node"/><text x="1177" y="280" text-anchor="middle" class="nodeText">lib/tax.js</text>
+  <rect x="920" y="325" width="155" height="48" class="node"/><text x="997" y="355" text-anchor="middle" class="nodeText">lib/coupons.js</text>
+  <rect x="1100" y="325" width="155" height="48" class="node"/><text x="1177" y="355" text-anchor="middle" class="nodeText">lib/orders.js</text>
+  <rect x="920" y="400" width="155" height="48" class="node"/><text x="997" y="430" text-anchor="middle" class="nodeText">lib/ledger.js</text>
+  <rect x="1100" y="400" width="155" height="48" class="node"/><text x="1177" y="430" text-anchor="middle" class="nodeText">lib/reports.js</text>
+  <rect x="920" y="475" width="155" height="48" class="node"/><text x="997" y="505" text-anchor="middle" class="nodeText">lib/invoice.js</text>
+  <rect x="1100" y="475" width="155" height="48" class="node"/><text x="1177" y="505" text-anchor="middle" class="nodeText">lib/dates.js</text>
+  <rect x="1360" y="245" width="160" height="55" class="node data"/><text x="1440" y="278" text-anchor="middle" class="nodeText">config.js</text>
+  <rect x="1360" y="440" width="175" height="55" class="node data"/><text x="1447" y="473" text-anchor="middle" class="nodeText">data/db.json</text>
+
+  <!-- HTTP + server route mounting -->
+  <path d="M255 297 C290 297 300 220 335 220" class="http"/><text x="270" y="270" class="small">HTTP</text>
+  <path d="M410 252 V545 H550 V217 H575" class="edge"/><path d="M410 545 H550 V307 H575" class="edge"/><path d="M410 545 H550 V397 H575" class="edge"/><path d="M410 545 H550 V487 H575" class="edge"/>
+  <!-- Actual require relationships: routes -->
+  <path d="M825 217 C860 217 880 199 920 199" class="edge"/><path d="M825 217 C880 217 1040 199 1100 199" class="edge"/><path d="M825 217 C860 250 875 349 920 349" class="edge"/><path d="M700 335 V370" class="edge"/>
+  <path d="M825 307 C870 307 875 199 920 199" class="edge"/><path d="M825 307 C875 307 1045 199 1100 199" class="edge"/><path d="M825 307 C870 307 875 274 920 274" class="edge"/><path d="M825 307 C880 330 870 349 920 349" class="edge"/><path d="M825 307 C880 307 1050 349 1100 349" class="edge"/><path d="M825 307 C870 350 875 424 920 424" class="edge"/>
+  <path d="M825 397 C865 397 880 199 920 199" class="edge"/><path d="M825 397 C865 397 875 424 920 424" class="edge"/>
+  <path d="M825 487 C860 487 875 199 920 199" class="edge"/><path d="M825 487 C875 487 1045 424 1100 424" class="edge"/><path d="M825 487 C875 487 875 274 920 274" class="edge"/><path d="M825 487 C875 487 875 349 920 349" class="edge"/>
+  <!-- Internal require relationships -->
+  <path d="M1075 274 H1100" class="edge"/><path d="M997 298 V325" class="edge"/>
+  <path d="M1177 223 V250" class="edge"/><path d="M1177 298 V440 H1255 V269" class="edge"/>
+  <path d="M1100 349 H1075" class="edge"/><path d="M1177 373 V400" class="edge"/>
+  <path d="M1100 424 H1075" class="edge"/><path d="M1177 448 V475 H1075" class="edge"/>
+  <path d="M1255 424 V500 H1255" class="edge"/>
+  <!-- config and storage edges -->
+  <path d="M1360 272 H1325 V274 H1255" class="edge"/><path d="M1360 272 H1335 V349 H1075" class="edge"/><path d="M1360 272 H1345 V274 H1255" class="edge"/>
+  <path d="M1075 199 H1330 V467 H1360" class="edge"/>
+
+  <!-- Actual order placement HTTP cycle, numbered steps -->
+  <path d="M255 297 C410 145 500 295 575 307" class="flow"/><rect x="300" y="135" width="138" height="29" class="flowBox"/><text x="369" y="155" text-anchor="middle" class="flowText">1 POST /api/orders</text>
+  <path d="M700 335 C750 570 875 620 920 210" class="flow"/><rect x="745" y="590" width="120" height="28" class="flowBox"/><text x="805" y="609" text-anchor="middle" class="flowText">2 store.read()</text>
+  <path d="M700 335 C800 565 1020 600 1177 210" class="flow"/><path d="M700 335 C780 540 880 540 997 274" class="flow"/><rect x="900" y="555" width="165" height="28" class="flowBox"/><text x="982" y="574" text-anchor="middle" class="flowText">3 validate &amp; price</text>
+  <path d="M700 335 C780 520 860 505 997 424" class="flow"/><rect x="680" y="520" width="155" height="28" class="flowBox"/><text x="757" y="539" text-anchor="middle" class="flowText">4 Khata if selected</text>
+  <path d="M700 335 C850 480 1000 500 1177 210" class="flow"/><rect x="850" y="480" width="126" height="28" class="flowBox"/><text x="913" y="499" text-anchor="middle" class="flowText">5 deduct stock</text>
+  <path d="M700 335 C800 420 1000 380 1177 349" class="flow"/><path d="M700 335 C790 390 850 400 997 199" class="flow"/><rect x="700" y="435" width="170" height="28" class="flowBox"/><text x="785" y="454" text-anchor="middle" class="flowText">6 add order + audit</text>
+  <path d="M997 199 C1110 570 1280 570 1447 467" class="flow"/><rect x="1170" y="550" width="112" height="28" class="flowBox"/><text x="1226" y="569" text-anchor="middle" class="flowText">7 store.write()</text>
+  <path d="M575 307 C500 680 350 680 255 297" class="flow"/><rect x="340" y="655" width="120" height="28" class="flowBox"/><text x="400" y="674" text-anchor="middle" class="flowText">8 HTTP response</text>
+
+  <rect x="30" y="755" width="1540" height="300" class="zone" rx="14"/><text x="55" y="790" class="zoneTitle">Order placement</text>
+  <g class="small">
+    <text x="60" y="830">1 Browser sends POST /api/orders with items, customer, payment mode, status, and coupon.</text>
+    <text x="60" y="860">2 routes/orders.js reads data via lib/store.js.</text>
+    <text x="60" y="890">3 Inventory check, coupon validation, and totals calculation use lib/inventory.js, lib/coupons.js, and lib/pricing.js.</text>
+    <text x="60" y="920">4 For Khata payment, routes/orders.js calls lib/ledger.js.</text>
+    <text x="60" y="950">5 Stock is deducted; lib/orders.js adds the order; lib/store.js appends audit and persists data/db.json.</text>
+    <text x="60" y="980">6 routes/orders.js returns the created order to the browser.</text>
+  </g>
+  <text x="60" y="1025" class="small">Other modules and route relationships above reflect require() calls in the repository.</text>
+</svg>
